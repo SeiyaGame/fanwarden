@@ -18,7 +18,7 @@ ARG FANWARDEN_BUILD=""
 RUN FANWARDEN_BUILD="$FANWARDEN_BUILD" cargo build --release --locked
 
 # Runtime: the tools fanwarden calls
-FROM alpine:3.24 AS runtime
+FROM alpine:3.25 AS runtime
 RUN apk add --no-cache ipmitool smartmontools lsblk tzdata shadow su-exec libcap-setcap \
     && addgroup -g 1000 abc \
     && adduser -D -H -u 1000 -G abc abc
